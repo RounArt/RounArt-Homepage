@@ -1712,7 +1712,8 @@ const artistHistory = {
       {date:'2025.09.20', title:'빛과 어둠의 서사', sub:'페더릭스 앙상블', venue:'대전시립연정국악원 작은마당', cat:'ensemble', img:'images/history-byun-2025-0920.jpg'},
       {date:'2025.07.31', title:'차이코프스키 시리즈 5', sub:'유벨톤 심포니 오케스트라', venue:'대전예술의전당 아트홀', cat:'orchestra', img:'images/history-byun-2025-0731.jpg'},
       {date:'2024.12.05', title:'Greetings from Belgium', sub:'유럽에서 만난 클래식 I · 바이올린 리사이틀', venue:'대전 아트브릿지', cat:'recital', poster:'Greetings from Belgium', url:'https://nol.yanolja.com/ticket/places/21000304/products/24016167'},
-      {date:'2024.09.22', title:'모차르트 시리즈 14', sub:'유벨톤 심포니 오케스트라', venue:'유벨톤 심포니 오케스트라', cat:'orchestra', img:'images/history-byun-2024-0922.jpg'},
+      {date:'2024.09.06', title:'모차르트 시리즈 14', sub:'유벨톤 심포니 오케스트라', venue:'대전시립연정국악원 작은마당', cat:'orchestra', img:'images/history-byun-2024-0922.jpg', url:'https://nol.yanolja.com/ticket/products/24005481'},
+      {date:'2024.11.02', title:'모차르트 시리즈 16', sub:'유벨톤 심포니 오케스트라', venue:'대전예술의전당 앙상블홀', cat:'orchestra', img:'images/history-byun-2024-1102.jpg', url:'https://nol.yanolja.com/ticket/products/24013035'},
       {date:'2024.09.21', title:'Season of Music', sub:'토요음악산책시리즈 III · 바이올린 리사이틀', venue:'디아르떼뮤직스튜디오 아르떼홀', cat:'recital', img:'images/history-byun-2024-0921.jpg'},
       {date:'2024.01.02', title:'건양대학교병원 힐링음악회', sub:'초청공연', venue:'건양대학교병원', cat:'ensemble', img:'images/history-byun-2024-0102.jpg'}
     ],
@@ -1729,6 +1730,20 @@ const artistHistory = {
       {text:'대전시립예술단 아트필하모닉 오케스트라 정단원', cat:'orchestra', status:'past'},
       {text:'함신익 오케스트라 심포니송 S.O.N.G 객원', cat:'orchestra', status:'past'},
       {text:'DJAC 청년오케스트라 · DCMF 오케스트라 · 아트오케스트라 · 스트링 디아츠 단원', cat:'orchestra', status:'past'}
+    ]
+  },
+  'kim-eunhye': {
+    events: [
+      {date:'2026.09.01', title:'가라앉은 성당', sub:'김은혜 피아노 리사이틀', venue:'대전예술의전당 앙상블홀', cat:'recital', poster:'가라앉은 성당', url:'https://nol.yanolja.com/ticket/products/26010187'},
+      {date:'2021.08.21', dateLabel:'08. 21–24', title:'한 번도 들어본 적 없던 클래식 음악', sub:'피아니스트 김은혜 · 최규', venue:'통영 · 청주', cat:'ensemble', poster:'한 번도 들어본 적 없던 클래식 음악'}
+    ],
+    activities: [
+      {text:'현대음악 단체 Ensemble Coincidence 공동 창단', cat:'ensemble', status:'now'},
+      {text:'Duo Martl-Kim (클라리넷 Felix Martl)', cat:'ensemble', status:'now'},
+      {text:'Klangforum Wien · Ensemble Wiener Collage 게스트 연주', cat:'ensemble', status:'past'},
+      {text:'2024 존 케이지 국제 현대음악 콩쿠르 2위 (독일 할버슈타트)', cat:'etc', status:'award'},
+      {text:'Wien Modern · Tage der Neuen Klaviermusik Graz', cat:'etc', status:'invite'},
+      {text:'Impuls Festival · Steirischer Herbst', cat:'etc', status:'invite'}
     ]
   }
 };
@@ -1787,10 +1802,10 @@ function renderHistory(){
     html += '<div class="hist-sec"><div class="hist-cards">' + sortedEv.map(e => card(e, true)).join('') + '</div></div>';
   }
   if(acts.length){
-    const order = a => a.status === 'now' ? 0 : 1;
+    const order = a => ({now:0, award:1, invite:2, past:3}[a.status] ?? 4);
     html += '<div class="hist-act"><div class="hist-act-label">주요 활동</div><div class="hist-act-list">' +
       acts.slice().sort((a, b) => order(a) - order(b)).map(a =>
-        '<div class="hist-act-item"><span class="ha-tag' + (a.status === 'now' ? ' now' : '') + '">' + (a.status === 'now' ? '현재' : '역임') + '</span>' +
+        '<div class="hist-act-item"><span class="ha-tag' + (a.status === 'now' ? ' now' : '') + '">' + ({now:'현재', past:'역임', award:'수상', invite:'초청'}[a.status] || '') + '</span>' +
         '<span class="ha-text">' + histEsc(a.text) + '</span>' + (histCat === 'all' ? '<span class="ha-cat">' + histCatName(a.cat) + '</span>' : '') + '</div>'
       ).join('') + '</div></div>';
   }
